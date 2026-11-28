@@ -232,6 +232,8 @@ footer { text-align:center; padding:60px 24px; color:#6e6e73; font-size:.85rem; 
 <footer>Vibe coding ile yapıldı. Hata bulursan özellik say. © Ufuk</footer>
 
 <script>
+// E-postadaki davet / şifre sıfırlama bağlantıları ana sayfaya gelir: profil sayfasına aktar
+if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/profil/" + location.hash);
 // === KAHKAHA SANDIĞI VİDEO LİSTESİ ===
 // YouTube Shorts linkinin sonundaki kodu buraya yaz.
 // Örnek: youtube.com/shorts/AbC123xyz -> "AbC123xyz"
