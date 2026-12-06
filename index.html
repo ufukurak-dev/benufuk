@@ -1,332 +1,542 @@
-Minecraft'ın sandığını birebir çizemem, o Mojang'ın tasarımı. Ama aynı hissi veren, kendimize ait piksel havasında bir hazine sandığı yaptım: tıklayınca kapak açılıyor, altın ışık parlıyor, eski bir kâğıt yukarı süzülüp videoyu oynatıyor. Tam dosya:
-
-```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ufuk</title>
-<meta name="description" content="Ufuk. Oyuncu. Kâşif. Çay tiryakisi.">
-<!-- Otomatik yayın testi -->
-
+<meta name="description" content="Ufuk'un kişisel sayfası ve geliştirdiği web araçları: Yol Hesabı, Tır Garajı ve Kahkaha Sandığı.">
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1230'/%3E%3Cpath d='M4 26 L16 16 L28 6' stroke='%23e21d2d' stroke-width='3.5'/%3E%3Cpath d='M4 16 H28' stroke='%23ffc20e' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230b1230' stroke='%23f4f1ea' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body { font-family:-apple-system, 'Segoe UI', Helvetica, sans-serif; background:#000; color:#f5f5f7; overflow-x:hidden; }
+/* ---------- Yazı tipleri (Barlow ve Barlow Condensed, yerel) ---------- */
+@font-face { font-family:"Barlow Condensed"; font-weight:700; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-condensed-700-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow Condensed"; font-weight:400; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-condensed-400-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow Condensed"; font-weight:400; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow"; font-weight:400; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-400-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow"; font-weight:400; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow"; font-weight:700; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-700-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow"; font-weight:700; font-style:normal; font-display:swap; src:url("assets/fonts/barlow-700-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
-#space { position:fixed; inset:0; z-index:0; background:radial-gradient(ellipse at bottom, #0b1030 0%, #000 70%); }
-.hero, section, footer { position:relative; z-index:1; }
+/* ---------- Renkler: gece mavisi emaye, porselen, dört hat ---------- */
+:root{
+  --emaye:#0b1230; --emaye-2:#101a40; --emaye-3:#16224f; --hat-zemin:#1c2a5c;
+  --porselen:#f4f1ea; --yazi-2:#b9c1de; --yazi-3:#8a95bd;
+  --kirmizi:#e21d2d; --kobalt:#3a6bff; --kehribar:#ffc20e; --yesil:#22b14c;
+  --cizgi:rgba(244,241,234,.14);
+  --dar:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --govde:"Barlow", "Segoe UI", sans-serif;
+  --hiz: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:var(--hat-zemin) var(--emaye);-webkit-text-size-adjust:100%}
+body{background:var(--emaye);color:var(--porselen);font:400 1.0625rem/1.6 var(--govde);caret-color:var(--kehribar);overflow-x:hidden}
+::selection{background:var(--kehribar);color:var(--emaye)}
+::-webkit-scrollbar{width:10px} ::-webkit-scrollbar-track{background:var(--emaye)} ::-webkit-scrollbar-thumb{background:var(--hat-zemin);border-radius:10px;border:2px solid var(--emaye)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--porselen);outline-offset:3px;border-radius:4px}
+svg{display:block}
+.sayi{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kap{width:min(1200px, 100% - 32px);margin-inline:auto}
 
-.meteor { position:fixed; top:0; left:0; z-index:5; pointer-events:none; will-change:transform; }
-.meteor .tail { position:absolute; top:10px; left:40px; width:220px; height:14px; border-radius:10px;
-background:linear-gradient(90deg, rgba(255,170,60,.9), rgba(255,90,40,.4), transparent);
-transform:rotate(-40deg); transform-origin:left center; filter:blur(3px); }
-.meteor .rock { font-size:64px; position:relative; }
-.meteor .monkey { font-size:44px; position:absolute; top:-34px; left:10px; animation:wobble 1s infinite ease-in-out; }
-@keyframes wobble { 50% { transform:rotate(-12deg) translateY(-4px); } }
+/* ---------- Üst çubuk ---------- */
+.ust{position:sticky;top:0;z-index:20;background:rgba(11,18,48,.92);border-bottom:1px solid var(--cizgi);backdrop-filter:saturate(140%) blur(10px)}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.5rem/1 var(--dar);letter-spacing:.06em}
+.marka svg{width:30px;height:30px}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font:700 1rem/1 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-2);transition:color .2s,background .2s}
+.menu a:hover{color:var(--porselen);background:rgba(244,241,234,.06)}
+.menu .nokta{width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor;flex:none}
 
-nav { position:fixed; top:0; width:100%; height:50px; line-height:50px; text-align:center; font-size:.95rem;
-font-weight:600; background:rgba(0,0,0,.5); backdrop-filter:blur(20px); z-index:10; color:#f5f5f7; }
+/* ---------- Hat renkleri ---------- */
+.kirmizi{--hat:var(--kirmizi)} .kobalt{--hat:var(--kobalt)} .kehribar{--hat:var(--kehribar)} .yesil{--hat:var(--yesil)}
+.menu .nokta,.hat-rozet{color:var(--hat)}
 
-.burger { position:fixed; top:10px; left:20px; z-index:30; width:36px; height:30px; cursor:pointer;
-display:flex; flex-direction:column; justify-content:center; gap:6px; }
-.burger span { display:block; height:3px; background:#f5f5f7; border-radius:3px; transition:.3s; }
-.burger.open span:nth-child(1) { transform:translateY(9px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity:0; }
-.burger.open span:nth-child(3) { transform:translateY(-9px) rotate(-45deg); }
+/* ---------- Giriş: başlık + ağ haritası ---------- */
+.giris{padding:56px 0 72px}
+.giris .kap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.giris h1{font:700 clamp(5rem,11vw,9.5rem)/.82 var(--dar);letter-spacing:-.01em;text-transform:uppercase}
+.giris .tanim{margin-top:22px;font-size:clamp(1.125rem,1.6vw,1.3rem);color:var(--yazi-2);max-width:30ch;line-height:1.5}
+.eylemler{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.dugme{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:10px;font:700 1.125rem/1 var(--dar);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .25s var(--hiz),background .2s,border-color .2s,box-shadow .25s}
+.dugme svg{width:20px;height:20px;transition:transform .25s var(--hiz)}
+.dugme:hover svg{transform:translateX(4px)}
+.dugme.birincil{background:var(--kirmizi);color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.55)}
+.dugme.birincil:hover{background:#c8121f;transform:translateY(-1px)}
+.dugme.ikincil{background:transparent;color:var(--porselen);border-color:rgba(244,241,234,.55)}
+.dugme.ikincil:hover{border-color:var(--kehribar);color:var(--kehribar)}
+.dugme:active{transform:translateY(1px)}
 
-.drawer { position:fixed; top:0; left:-300px; width:270px; height:100vh; z-index:25;
-background:rgba(255,255,255,.06);
-backdrop-filter:blur(28px) saturate(160%); -webkit-backdrop-filter:blur(28px) saturate(160%);
-border-right:1px solid rgba(255,255,255,.15); box-shadow:8px 0 40px rgba(0,0,0,.4);
-padding:80px 32px; transition:left .45s cubic-bezier(.2,.8,.2,1); }
-.drawer.open { left:0; }
-.drawer a { display:block; color:#f5f5f7; text-decoration:none; font-size:1.4rem; margin-bottom:24px; transition:color .3s, transform .3s; }
-.drawer a:hover { color:#7cf7c4; transform:translateX(6px); }
+/* Hat durumu tablosu */
+.durum{margin-top:40px;max-width:460px}
+.durum-baslik{display:flex;align-items:center;gap:12px;font:700 .875rem/1 var(--dar);letter-spacing:.14em;text-transform:uppercase;color:var(--yazi-3);margin-bottom:10px}
+.durum-baslik::after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.durum ul{list-style:none;border:1px solid var(--cizgi);border-radius:10px;overflow:hidden}
+.durum li+li{border-top:1px solid var(--cizgi)}
+.durum a{display:grid;grid-template-columns:28px 1fr auto 18px;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;transition:background .2s}
+.durum a:hover{background:rgba(244,241,234,.05)}
+.durum .serit{height:4px;border-radius:2px;background:var(--hat)}
+.durum .ad{font-weight:700}
+.durum .bilgi{color:var(--yazi-2);font-size:.9375rem}
+.durum svg{width:16px;height:16px;color:var(--yazi-3)}
 
-.badge { position:fixed; top:60px; right:24px; z-index:20; text-align:center; width:120px; }
-.badge svg { width:72px; height:72px; border-radius:50%; border:3px solid #d4af37;
-box-shadow:0 0 18px rgba(212,175,55,.5); }
-.badge div { margin-top:8px; color:#d4af37; font-size:.75rem; font-weight:600; line-height:1.3; }
+/* Ağ haritası */
+.harita{width:100%;height:auto;overflow:visible}
+.harita .nehir{fill:none;stroke:#1a2a66;stroke-width:22;stroke-linecap:round;opacity:.55}
+.harita .sokak{fill:none;stroke:#152257;stroke-width:1.2}
+.harita .hat{transition:opacity .35s var(--hiz),filter .35s}
+.harita .hat path{fill:none;stroke:var(--hat);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.harita .hat path.plan{stroke-dasharray:2 16;stroke-width:7}
+.harita .durak circle{fill:var(--porselen);stroke:var(--emaye);stroke-width:3;transition:r .25s var(--hiz)}
+.harita .durak.bos circle{fill:var(--emaye);stroke:var(--hat);stroke-width:4}
+.harita text{font:700 17px var(--dar);letter-spacing:.09em;fill:var(--porselen);text-transform:uppercase;paint-order:stroke;stroke:var(--emaye);stroke-width:6px;stroke-linejoin:round}
+.harita text.kucuk{font:400 13px var(--dar);letter-spacing:.1em;fill:var(--yazi-2)}
+.harita a{cursor:pointer;text-decoration:none}
+.harita a:hover circle,.harita a:focus-visible circle{r:11}
+.harita a:focus-visible{outline:none}
+.harita a:focus-visible circle{stroke:var(--kehribar)}
+.harita .aktarma{fill:var(--emaye);stroke:var(--porselen);stroke-width:8}
+.harita .aktarma-yazi{font:700 30px var(--dar);letter-spacing:.14em}
+.harita .tren{fill:var(--porselen);stroke:var(--kirmizi);stroke-width:3}
 
-.hero { height:200vh; }
-.hero-inner { position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
-align-items:center; justify-content:center; text-align:center; }
-.hero h1 { font-size:clamp(3rem,10vw,8rem); font-weight:700; letter-spacing:-.04em;
-background:linear-gradient(90deg,#7cf7c4,#6b8cff,#c77dff);
--webkit-background-clip:text; color:transparent; }
-.hero p { font-size:clamp(1.1rem,2.5vw,1.6rem); color:#a1a1a6; margin-top:16px; }
-.scroll-hint { position:absolute; bottom:40px; color:#6e6e73; font-size:.9rem; animation:bob 2s infinite; }
-@keyframes bob { 50% { transform:translateY(8px); } }
+/* Hat izleme: bir hatta gelince diğerleri söner */
+html[data-iz] .harita .hat{opacity:.18}
+html[data-iz="kirmizi"] .harita .hat.kirmizi, html[data-iz="kobalt"] .harita .hat.kobalt,
+html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .hat.yesil{opacity:1;filter:drop-shadow(0 0 10px color-mix(in srgb, var(--hat) 55%, transparent))}
 
-section { min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-align-items:center; text-align:center; padding:80px 24px; }
-.eyebrow { color:#ffb86b; font-weight:600; font-size:1rem; margin-bottom:12px; }
-section h2 { font-size:clamp(2.2rem,6vw,4.5rem); font-weight:700; letter-spacing:-.03em; max-width:900px; line-height:1.1; }
-section p.lead { font-size:clamp(1.1rem,2.2vw,1.5rem); color:#a1a1a6; max-width:700px; margin-top:24px; line-height:1.5; }
+/* Açılışta hatlar çizilerek belirir (sadece JS çalışınca) */
+.ciz .harita .hat path:not(.plan){stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.6s var(--hiz) forwards}
+.ciz .harita .hat.kobalt path{animation-delay:.15s} .ciz .harita .hat.kehribar path{animation-delay:.3s} .ciz .harita .hat.yesil path{animation-delay:.45s}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){ .ciz .harita .hat path{animation:none;stroke-dashoffset:0;stroke-dasharray:none} .harita .tren{display:none} html{scroll-behavior:auto} }
 
-.reveal { opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1s ease; }
-.reveal.show { opacity:1; transform:none; }
+/* ---------- Bölümler ---------- */
+.bolum{padding:88px 0;border-top:1px solid var(--cizgi)}
+.bolum-bas{display:flex;align-items:center;gap:18px}
+.hat-rozet{width:44px;height:44px;flex:none}
+.bolum h2{font:700 clamp(2.75rem,6vw,4.5rem)/.95 var(--dar);text-transform:uppercase;letter-spacing:.005em}
+.bolum .giris-metni{margin-top:18px;max-width:62ch;color:var(--yazi-2);font-size:1.1875rem}
 
-.skills { width:100%; max-width:640px; margin-top:48px; text-align:left; }
-.skill { margin-bottom:28px; }
-.skill span { font-size:1.1rem; }
-.track { height:8px; background:rgba(255,255,255,.08); border-radius:8px; margin-top:10px; overflow:hidden; }
-.fill { height:100%; width:0; border-radius:8px; background:linear-gradient(90deg,#7cf7c4,#6b8cff);
-transition:width 1.6s cubic-bezier(.2,.8,.2,1); }
+/* Durak listesi: solundan hat geçen satırlar */
+.duraklar{list-style:none;margin-top:44px;position:relative}
+.duraklar>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;position:relative;padding-bottom:44px}
+.duraklar>li:last-child{padding-bottom:0}
+.duraklar .ray{position:relative}
+.duraklar .ray::before{content:"";position:absolute;left:50%;top:6px;bottom:-50px;width:8px;transform:translateX(-50%);background:var(--hat);border-radius:4px}
+.duraklar>li:last-child .ray::before{display:none}
+.duraklar>li.yapimda .ray::before{display:none}
+.duraklar>li:has(+ li.yapimda) .ray::before{background:repeating-linear-gradient(var(--hat) 0 6px, transparent 6px 16px)}
+.duraklar .ray span{position:relative;display:block;margin:0 auto;width:26px;height:26px;border-radius:50%;background:var(--porselen);border:5px solid var(--emaye);box-shadow:0 0 0 3px var(--hat)}
+.duraklar .yapimda .ray span{background:var(--emaye);box-shadow:0 0 0 3px var(--hat) inset, 0 0 0 0 transparent;border:3px solid var(--emaye)}
+.durak-ad{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.durak-ad h3{font:700 clamp(1.75rem,3vw,2.25rem)/1 var(--dar);text-transform:uppercase;letter-spacing:.04em}
+.etiket{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font:700 .8125rem/1 var(--dar);letter-spacing:.1em;text-transform:uppercase;background:var(--hat);color:#fff}
+.etiket.acik{background:rgba(34,177,76,.16);color:#6fe08f}
+.etiket.yapim{background:rgba(255,194,14,.14);color:var(--kehribar)}
+.durak-metin{margin-top:10px;max-width:62ch;color:var(--yazi-2)}
+.durak-ozellik{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font:400 1rem/1.3 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-3)}
+.durak-ozellik span{display:inline-flex;align-items:center;gap:8px}
+.durak-ozellik span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yazi-3)}
+.git{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:700 1.125rem/1 var(--dar);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--porselen);padding:12px 0;border-bottom:2px solid var(--hat)}
+.git svg{width:18px;height:18px;transition:transform .25s var(--hiz)}
+.git:hover svg{transform:translateX(5px)}
+
+/* Hakkımda: yatay hat */
+.yatay{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;position:relative}
+.yatay::before{content:"";position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;background:var(--hat)}
+.yatay li{position:relative;padding-right:24px}
+.yatay li::before{content:"";display:block;width:30px;height:30px;border-radius:50%;background:var(--porselen);border:5px solid var(--emaye);box-shadow:0 0 0 3px var(--hat);position:relative}
+.yatay h3{margin-top:18px;font:700 1.625rem/1 var(--dar);text-transform:uppercase;letter-spacing:.05em}
+.yatay p{margin-top:8px;color:var(--yazi-2);font-size:1rem}
 
 /* Kahkaha Sandığı */
-.loot { display:flex; flex-direction:column; align-items:center; margin-top:40px; }
-.paper { width:min(340px,90vw); max-height:0; opacity:0; overflow:hidden;
-transform:translateY(120px) scale(.5); transition:all .9s cubic-bezier(.2,.8,.2,1) .25s;
-background:#f3e7c9; color:#3b2410; border-radius:8px; padding:0 14px;
-box-shadow:0 0 0 4px #c9b38a, 0 20px 50px rgba(0,0,0,.6); }
-.loot.open .paper { max-height:900px; opacity:1; transform:none; padding:14px; margin-bottom:24px; }
-.paper h3 { font-family:'Courier New', monospace; margin-bottom:10px; }
-.paper iframe { width:100%; aspect-ratio:9/16; max-height:520px; border:0; border-radius:6px; background:#000; }
-.paper .bos { padding:30px 10px; font-family:'Courier New', monospace; }
-.paper button { margin-top:12px; background:#3b2410; }
-.paper button:hover { background:#5a3a1c; }
+.sandik-alan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:44px}
+.sandik{appearance:none;background:none;border:0;cursor:pointer;color:inherit;display:block;width:min(320px,100%);margin:0 auto;font:inherit;border-radius:16px;padding:8px}
+.sandik svg{width:100%;height:auto;overflow:visible}
+.sandik .kapak{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s var(--hiz)}
+.sandik .isik{opacity:0;transition:opacity .5s}
+.sandik[aria-expanded="true"] .kapak{transform:translateY(-10px) rotate(-14deg)}
+.sandik[aria-expanded="true"] .isik{opacity:1}
+.sandik:hover .govde{filter:brightness(1.12)}
+.sandik-yazi{margin-top:14px;text-align:center;font:700 1rem/1 var(--dar);letter-spacing:.12em;text-transform:uppercase;color:var(--kehribar)}
+.ekran{border:1px solid var(--cizgi);border-radius:14px;background:var(--emaye-2);padding:18px;min-height:240px;display:flex;flex-direction:column;justify-content:center}
+.ekran .bos{color:var(--yazi-2);text-align:center;padding:24px}
+.ekran iframe{width:100%;max-width:340px;margin:0 auto;display:block;aspect-ratio:9/16;max-height:560px;border:0;border-radius:10px;background:#000}
+.video-bilgi{margin-top:10px;text-align:center;font:400 1rem/1.3 var(--dar);letter-spacing:.06em;color:var(--yazi-2)}
+.ekran-alt{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.ekran[hidden]{display:none}
 
-.chest { position:relative; width:200px; height:170px; cursor:pointer; perspective:700px; transition:transform .2s; }
-.chest:hover { transform:scale(1.05) rotate(-1deg); }
-.chest .lid, .chest .box { position:absolute; left:0; width:200px; border:6px solid #2e1a0b; image-rendering:pixelated;
-background:repeating-linear-gradient(90deg,#9b6534 0 30px,#87562b 30px 34px); }
-.chest .lid { bottom:100px; height:64px; border-radius:18px 18px 2px 2px; transform-origin:bottom center;
-transition:transform .6s cubic-bezier(.3,1.6,.5,1); z-index:3; }
-.chest .box { bottom:0; height:104px; border-radius:2px 2px 8px 8px; z-index:2; }
-.chest .band { position:absolute; top:0; bottom:0; width:14px; background:#5a5a62; }
-.chest .band.l { left:24px; } .chest .band.r { right:24px; }
-.chest .lock { position:absolute; left:50%; top:-16px; transform:translateX(-50%); width:30px; height:36px; z-index:4;
-background:#e2b93b; border:4px solid #2e1a0b; border-radius:6px; }
-.chest .glow { position:absolute; left:20px; right:20px; bottom:96px; height:10px; border-radius:50%;
-background:#ffd86b; filter:blur(12px); opacity:0; transition:opacity .4s; z-index:1; }
-.loot.open .chest .lid { transform:rotateX(115deg); }
-.loot.open .chest .glow { opacity:1; height:60px; }
-.chest-hint { margin-top:16px; color:#a1a1a6; font-size:.95rem; }
+/* İpuçları */
+.ipucu-kutu{margin-top:44px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:start}
+.ipucu-kutu .ray span{display:block;margin:6px auto 0;width:26px;height:26px;border-radius:50%;background:var(--porselen);border:5px solid var(--emaye);box-shadow:0 0 0 3px var(--hat)}
+.ipucu-sayac{font:700 .9375rem/1 var(--dar);letter-spacing:.14em;text-transform:uppercase;color:var(--yazi-3)}
+.ipucu-metin{margin-top:12px;font:400 clamp(1.375rem,2.6vw,1.875rem)/1.35 var(--govde);max-width:40ch;min-height:2.7em;transition:opacity .25s,filter .25s}
+.ipucu-metin.degis{opacity:0;filter:blur(4px)}
+.ipucu-metin kbd{font:700 .85em/1 var(--dar);letter-spacing:.06em;padding:3px 8px;border-radius:6px;border:1px solid rgba(244,241,234,.35);background:var(--emaye-3);white-space:nowrap}
+.ipucu-kutu .dugme{margin-top:24px}
+.dugme.yesil-d{background:transparent;color:var(--porselen);border-color:var(--yesil)}
+.dugme.yesil-d:hover{background:rgba(34,177,76,.12)}
 
-.inv { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:16px;
-width:100%; max-width:760px; margin-top:48px; }
-.slot { aspect-ratio:1; border-radius:18px; background:rgba(255,255,255,.05);
-border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px);
-display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
-color:#6e6e73; font-size:.85rem; transition:transform .3s, border-color .3s; }
-.slot .ico { font-size:2.2rem; opacity:.5; }
-.slot:hover { transform:translateY(-4px); border-color:#7cf7c4; }
-.slot.dolu { color:#f5f5f7; text-decoration:none; border-color:rgba(233,196,106,.5); }
-.slot.dolu .ico { opacity:1; }
+/* Hat sonu */
+.son{border-top:1px solid var(--cizgi);padding:48px 0 56px;color:var(--yazi-3)}
+.son .kap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.son-hat{display:flex;align-items:center;gap:0;flex:1;min-width:200px;max-width:420px}
+.son-hat i{height:6px;flex:1}
+.son-hat i:nth-child(1){background:var(--kirmizi)} .son-hat i:nth-child(2){background:var(--kobalt)} .son-hat i:nth-child(3){background:var(--kehribar)} .son-hat i:nth-child(4){background:var(--yesil)}
+.son-hat b{width:6px;height:26px;background:var(--porselen);border-radius:2px}
+.son p{font:400 1rem/1.4 var(--dar);letter-spacing:.08em;text-transform:uppercase}
 
-.tip-box { margin-top:40px; background:rgba(29,29,31,.8); backdrop-filter:blur(10px); border-radius:24px; padding:40px; max-width:640px; width:100%; }
-.tip-box p { font-size:1.3rem; min-height:3.5em; transition:opacity .4s; }
-button { margin-top:24px; background:#0071e3; color:#fff; border:none; border-radius:980px;
-padding:12px 28px; font-size:1rem; cursor:pointer; transition:transform .2s, background .2s; }
-button:hover { background:#0077ed; transform:scale(1.05); }
+/* Telefon için alt menü */
+.alt-menu{display:none}
 
-footer { text-align:center; padding:60px 24px; color:#6e6e73; font-size:.85rem; border-top:1px solid #1d1d1f; }
+@media (max-width:900px){
+  .giris{padding:20px 0 56px}
+  .giris .kap{grid-template-columns:1fr;gap:8px}
+  .giris .harita-kutu{order:-1;margin-inline:-8px}
+  .harita text{font-size:24px}
+  .harita text.kucuk{font-size:18px}
+  .harita .aktarma-yazi{font-size:34px}
+  .sandik-alan{grid-template-columns:1fr;gap:28px}
+  .yatay{grid-template-columns:1fr;gap:0}
+  .yatay::before{left:11px;right:auto;top:0;bottom:0;width:8px;height:auto}
+  .yatay li{display:grid;grid-template-columns:30px 1fr;column-gap:20px;padding:0 0 28px}
+  .yatay li::before{grid-row:span 2}
+  .yatay h3{margin-top:2px}
+}
+@media (max-width:720px){
+  .menu{display:none}
+  body{padding-bottom:76px}
+  .alt-menu{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,18,48,.96);border-top:1px solid var(--cizgi);padding:6px 6px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+  .alt-menu a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;text-decoration:none;font:700 .8125rem/1 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-2)}
+  .alt-menu a i{display:block;width:28px;height:5px;border-radius:3px;background:var(--hat)}
+  .bolum{padding:64px 0}
+  .duraklar>li,.ipucu-kutu{grid-template-columns:36px minmax(0,1fr);gap:14px}
+  .duraklar .ray::before{width:6px}
+  .duraklar .ray span,.ipucu-kutu .ray span{width:22px;height:22px;border-width:4px}
+  .dugme{width:100%;justify-content:space-between}
+  .durum{max-width:none}
+}
 </style>
 </head>
 <body>
 
-<canvas id="space"></canvas>
-
-<div class="meteor" id="meteor">
-<div class="tail"></div>
-<div class="rock">☄️</div>
-<div class="monkey">🐒</div>
-</div>
-
-<nav>Ufuk</nav>
-
-<div class="burger" id="burger" onclick="menuAcKapa()"><span></span><span></span><span></span></div>
-<div class="drawer" id="drawer">
-<a href="#ben" onclick="menuAcKapa()">Ben</a>
-<a href="#yetenek" onclick="menuAcKapa()">Yetenekler</a>
-<a href="#deneme" onclick="menuAcKapa()">Denediklerim</a>
-<a href="#sandik" onclick="menuAcKapa()">🎁 Kahkaha Sandığı</a>
-<a href="#envanter" onclick="menuAcKapa()">🎒 Envanter</a>
-<a href="#trik" onclick="menuAcKapa()">Trikler</a>
-</div>
-
-<div class="badge">
-<svg viewBox="0 0 100 100">
-<circle cx="50" cy="50" r="50" fill="#E30A17"/>
-<circle cx="40" cy="50" r="25" fill="#fff"/>
-<circle cx="46" cy="50" r="20" fill="#E30A17"/>
-<polygon fill="#fff" points="56,50 64.28,47.3 64.29,38.59 69.42,45.63 77.71,42.94 72.6,50 77.71,57.06 69.42,54.37 64.29,61.41 64.28,52.7"/>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="rozet" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#0b1230" stroke="currentColor" stroke-width="7"/><circle cx="22" cy="22" r="6" fill="#f4f1ea"/></symbol>
 </svg>
-<div>İlelebet payidar kalacaktır.</div>
-</div>
 
-<div class="hero">
-<div class="hero-inner" id="heroInner">
-<h1>Ufuk.</h1>
-<p>Oyuncu. Kâşif. Çay tiryakisi.</p>
-<div class="scroll-hint">Aşağı kaydır ↓</div>
-</div>
-</div>
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href="#ana" aria-label="Ufuk, ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 L16 16 L29 5" stroke="#e21d2d" stroke-width="3.5"/><path d="M2 16 H30" stroke="#ffc20e" stroke-width="3.5"/><circle cx="16" cy="16" r="7" fill="#0b1230" stroke="#f4f1ea" stroke-width="3.2"/></svg>
+      UFUK
+    </a>
+    <nav aria-label="Bölümler">
+      <ul class="menu">
+        <li><a class="kirmizi" href="#projeler" data-hat="kirmizi"><span class="nokta"></span>Projeler</a></li>
+        <li><a class="kobalt" href="#hakkimda" data-hat="kobalt"><span class="nokta"></span>Hakkımda</a></li>
+        <li><a class="kehribar" href="#sandik" data-hat="kehribar"><span class="nokta"></span>Kahkaha Sandığı</a></li>
+        <li><a class="yesil" href="#ipuclari" data-hat="yesil"><span class="nokta"></span>İpuçları</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<section id="ben">
-<div class="eyebrow reveal">Karakter özeti</div>
-<h2 class="reveal">Günümün çoğu bilgisayar başında geçer. Kalanı da çay ocağında.</h2>
-<p class="lead reveal">Oyun oynamayı, arkadaşlarla muhabbeti ve yeni yerler keşfetmeyi severim. Respawn noktam belli: en yakın çaycı.</p>
+<main>
+<section class="giris" id="ana" aria-labelledby="baslik">
+  <div class="kap">
+    <div>
+      <h1 id="baslik">Ufuk</h1>
+      <p class="tanim">Kişisel sayfam ve kendi ihtiyaçlarım için geliştirdiğim web araçları.</p>
+      <div class="eylemler">
+        <a class="dugme birincil" href="#projeler" data-hat="kirmizi">Projelere git <svg aria-hidden="true"><use href="#ok"/></svg></a>
+        <a class="dugme ikincil" href="#sandik" data-hat="kehribar">Kahkaha Sandığı <svg aria-hidden="true"><use href="#ok"/></svg></a>
+      </div>
+      <div class="durum">
+        <div class="durum-baslik">Hat durumu</div>
+        <ul>
+          <li><a class="kirmizi" href="#projeler" data-hat="kirmizi"><span class="serit"></span><span class="ad">Projeler</span><span class="bilgi sayi">2 durak açık</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
+          <li><a class="kobalt" href="#hakkimda" data-hat="kobalt"><span class="serit"></span><span class="ad">Hakkımda</span><span class="bilgi sayi">4 durak</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
+          <li><a class="kehribar" href="#sandik" data-hat="kehribar"><span class="serit"></span><span class="ad">Kahkaha Sandığı</span><span class="bilgi">Sefer var</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
+          <li><a class="yesil" href="#ipuclari" data-hat="yesil"><span class="serit"></span><span class="ad">İpuçları</span><span class="bilgi sayi" id="ipucuSayisi">6 ipucu</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="harita-kutu">
+      <svg class="harita" viewBox="0 0 680 600" role="img" aria-labelledby="haritaBaslik">
+        <title id="haritaBaslik">Sitenin ağ haritası: Ufuk merkez istasyonundan dört hat çıkar. Kırmızı hat projelere, mavi hat hakkımda bölümüne, sarı hat Kahkaha Sandığı'na, yeşil hat ipuçlarına gider.</title>
+        <!-- Arka planda silik sokaklar ve bir nehir -->
+        <g aria-hidden="true">
+          <path class="sokak" d="M40 120 H640 M40 220 H640 M40 330 H640 M40 450 H640 M120 40 V560 M260 40 V560 M420 40 V560 M560 40 V560 M60 560 L620 60 M80 60 L620 560"/>
+          <path class="nehir" d="M-20 470 C 90 430, 150 520, 260 500 S 430 420, 520 470 S 640 560, 720 520"/>
+        </g>
+
+        <!-- Kırmızı hat: Projeler -->
+        <g class="hat kirmizi" data-hat="kirmizi">
+          <path pathLength="1" d="M340 310 L250 220 L250 140"/>
+          <path class="plan" d="M250 140 L180 70"/>
+        </g>
+        <!-- Kobalt hat: Hakkımda -->
+        <g class="hat kobalt" data-hat="kobalt">
+          <path pathLength="1" d="M340 310 L430 220 H540 L600 160"/>
+        </g>
+        <!-- Kehribar hat: Kahkaha Sandığı -->
+        <g class="hat kehribar" data-hat="kehribar">
+          <path pathLength="1" d="M340 310 H450 L520 380 H600"/>
+        </g>
+        <!-- Yeşil hat: İpuçları -->
+        <g class="hat yesil" data-hat="yesil">
+          <path pathLength="1" d="M340 310 L250 400 H110"/>
+        </g>
+
+        <!-- Kırmızı hatta giden tren -->
+        <circle class="tren" r="8" aria-hidden="true" style="display:none" id="tren">
+          <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear" path="M340 310 L250 220 L250 140"/>
+        </circle>
+
+        <!-- Duraklar -->
+        <g class="hat kirmizi" data-hat="kirmizi">
+          <a class="durak" href="yol-hesap/" data-hat="kirmizi"><circle cx="250" cy="220" r="9"/><text x="222" y="226" text-anchor="end">Yol Hesabı</text></a>
+          <a class="durak" href="tir-garaji/" data-hat="kirmizi"><circle cx="250" cy="140" r="9"/><text x="222" y="146" text-anchor="end">Tır Garajı</text></a>
+          <g class="durak bos"><circle cx="180" cy="70" r="9"/><text x="202" y="64">OEM Bulucu</text><text class="kucuk" x="202" y="86">Yapım aşamasında</text></g>
+        </g>
+        <g class="hat kobalt" data-hat="kobalt">
+          <a class="durak" href="#hakkimda" data-hat="kobalt"><circle cx="430" cy="220" r="9"/><text x="420" y="196" text-anchor="middle">Oyun</text></a>
+          <a class="durak" href="#hakkimda" data-hat="kobalt"><circle cx="540" cy="220" r="9"/><text x="540" y="256" text-anchor="middle">Donanım</text></a>
+          <a class="durak" href="#hakkimda" data-hat="kobalt"><circle cx="600" cy="160" r="9"/><text x="600" y="134" text-anchor="middle">Keşif</text></a>
+        </g>
+        <g class="hat kehribar" data-hat="kehribar">
+          <a class="durak" href="#sandik" data-hat="kehribar"><circle cx="600" cy="380" r="9"/><text x="630" y="420" text-anchor="end">Kahkaha Sandığı</text></a>
+        </g>
+        <g class="hat yesil" data-hat="yesil">
+          <a class="durak" href="#ipuclari" data-hat="yesil"><circle cx="110" cy="400" r="9"/><text x="110" y="440" text-anchor="middle">İpuçları</text></a>
+        </g>
+
+        <!-- Merkez aktarma -->
+        <circle class="aktarma" cx="340" cy="310" r="30"/>
+        <text class="aktarma-yazi" x="380" y="356">UFUK</text>
+      </svg>
+    </div>
+  </div>
 </section>
 
-<section id="yetenek">
-<div class="eyebrow reveal">Yetenek ağacı</div>
-<h2 class="reveal">Güçlü yanlar. Ve dürüstlük.</h2>
-<div class="skills">
-<div class="skill reveal"><span>Bilgisayar toplama ve tamir</span><div class="track"><div class="fill" data-w="85"></div></div></div>
-<div class="skill reveal"><span>Takımı sırtında taşıma</span><div class="track"><div class="fill" data-w="6"></div></div></div>
-<div class="skill reveal"><span>"Bir el daha" deyip 3 saat oynama</span><div class="track"><div class="fill" data-w="50"></div></div></div>
-<div class="skill reveal"><span>Sabah erken kalkma</span><div class="track"><div class="fill" data-w="8"></div></div></div>
-</div>
+<section class="bolum kirmizi" id="projeler" aria-labelledby="projelerBaslik">
+  <div class="kap">
+    <div class="bolum-bas">
+      <svg class="hat-rozet" aria-hidden="true"><use href="#rozet"/></svg>
+      <h2 id="projelerBaslik">Projeler</h2>
+    </div>
+    <p class="giris-metni">Kendi işlerimde kullanmak için geliştirdiğim araçlar. Hepsi tarayıcıda çalışır; kurulum ya da üyelik gerekmez.</p>
+
+    <ol class="duraklar">
+      <li data-hat="kirmizi">
+        <div class="ray"><span></span></div>
+        <div>
+          <div class="durak-ad"><h3>Yol Hesabı</h3><span class="etiket acik">Açık</span></div>
+          <p class="durak-metin">Çıkış, ara durak ve varış noktalarını girdiğinizde rotayı haritada çizer. Mesafeyi, yüke göre yakıt tüketimini ve KGM'nin 2026 tarifelerine göre otoyol ve köprü ücretlerini hesaplar.</p>
+          <div class="durak-ozellik"><span>Rota haritası</span><span>Yakıt maliyeti</span><span>Gişe tarifeleri</span></div>
+          <a class="git" href="yol-hesap/">Aracı aç <svg aria-hidden="true"><use href="#ok"/></svg></a>
+        </div>
+      </li>
+      <li data-hat="kirmizi">
+        <div class="ray"><span></span></div>
+        <div>
+          <div class="durak-ad"><h3>Tır Garajı</h3><span class="etiket acik">Açık</span></div>
+          <p class="durak-metin">F-MAX tarzı bir çekicinin üç boyutlu modeli. 95 parçanın her birine dokunduğunuzda konumu, işlevi ve bakım bilgisi açılır; araç tek tuşla parçalarına ayrılır.</p>
+          <div class="durak-ozellik"><span class="sayi">95 parça</span><span>3D model</span><span>Bakım bilgisi</span></div>
+          <a class="git" href="tir-garaji/">Garajı aç <svg aria-hidden="true"><use href="#ok"/></svg></a>
+        </div>
+      </li>
+      <li class="yapimda" data-hat="kirmizi">
+        <div class="ray"><span></span></div>
+        <div>
+          <div class="durak-ad"><h3>OEM Parça Bulucu</h3><span class="etiket yapim">Yapım aşamasında</span></div>
+          <p class="durak-metin">Parça kodlarını, nereden bulunduklarını gösteren kaynaklarla birlikte listeleyecek.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<section id="deneme">
-<div class="eyebrow reveal">Şu an denediklerim</div>
-<h2 class="reveal">Ben fikir veriyorum. Yapay zekâ yazıyor.</h2>
-<p class="lead reveal">Sonra ikimiz birlikte neden çalışmadığını düşünüyoruz. Bu siteyi de tamamen vibe coding ile yaptım.</p>
+<section class="bolum kobalt" id="hakkimda" aria-labelledby="hakkimdaBaslik">
+  <div class="kap">
+    <div class="bolum-bas">
+      <svg class="hat-rozet" aria-hidden="true"><use href="#rozet"/></svg>
+      <h2 id="hakkimdaBaslik">Hakkımda</h2>
+    </div>
+    <p class="giris-metni">Merhaba, ben Ufuk. Boş zamanlarımda oyun oynar, bilgisayar donanımıyla uğraşır ve yeni yerler keşfederim. Bu siteyi ve içindeki araçları yapay zekâ ile birlikte geliştiriyorum.</p>
+    <ol class="yatay">
+      <li><h3>Oyun</h3><p>Arkadaşlarla çevrim içi oyun oturumları.</p></li>
+      <li><h3>Donanım</h3><p>Bilgisayar toplama, yükseltme ve arıza giderme.</p></li>
+      <li><h3>Keşif</h3><p>Yeni şehirler, yollar ve rotalar.</p></li>
+      <li><h3>Çay</h3><p>Her işin başında demli bir çay.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section id="sandik">
-<div class="eyebrow reveal">🎁 Kahkaha Sandığı</div>
-<h2 class="reveal">Aç bakalım içinden ne çıkacak.</h2>
-<div class="loot reveal" id="loot">
-<div class="paper">
-<h3>📜 Bugünün ganimeti</h3>
-<div id="ekran"></div>
-<button onclick="siradaki(event)">🎲 Sıradaki</button>
-</div>
-<div class="chest" onclick="sandik()">
-<div class="glow"></div>
-<div class="lid"></div>
-<div class="box"><div class="band l"></div><div class="band r"></div><div class="lock"></div></div>
-</div>
-<div class="chest-hint" id="ipucu">Sandığa tıkla</div>
-</div>
+<section class="bolum kehribar" id="sandik" aria-labelledby="sandikBaslik">
+  <div class="kap">
+    <div class="bolum-bas">
+      <svg class="hat-rozet" aria-hidden="true"><use href="#rozet"/></svg>
+      <h2 id="sandikBaslik">Kahkaha Sandığı</h2>
+    </div>
+    <p class="giris-metni">Seçtiğim kısa videoların arşivi. Sandığı açın, içinden rastgele biri oynasın.</p>
+
+    <div class="sandik-alan">
+      <div>
+        <button class="sandik" id="sandikDugme" aria-expanded="false" aria-controls="ekran">
+          <svg viewBox="0 0 320 250" aria-hidden="true">
+            <ellipse class="isik" cx="160" cy="92" rx="120" ry="26" fill="#ffc20e" style="filter:blur(14px)"/>
+            <g class="govde">
+              <rect x="40" y="100" width="240" height="130" rx="14" fill="#16224f" stroke="#f4f1ea" stroke-width="5"/>
+              <rect x="40" y="138" width="240" height="9" fill="#e21d2d"/>
+              <rect x="40" y="154" width="240" height="9" fill="#3a6bff"/>
+              <rect x="40" y="170" width="240" height="9" fill="#ffc20e"/>
+              <rect x="40" y="186" width="240" height="9" fill="#22b14c"/>
+              <circle cx="160" cy="166" r="22" fill="#0b1230" stroke="#f4f1ea" stroke-width="6"/>
+            </g>
+            <g class="kapak">
+              <path d="M40 100 V70 Q40 40 72 40 H248 Q280 40 280 70 V100 Z" fill="#1c2a5c" stroke="#f4f1ea" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="146" y="84" width="28" height="26" rx="5" fill="#ffc20e" stroke="#0b1230" stroke-width="4"/>
+            </g>
+          </svg>
+          <div class="sandik-yazi" id="sandikYazi">Sandığı aç</div>
+        </button>
+      </div>
+      <div class="ekran" id="ekran" hidden>
+        <div id="video"></div>
+        <div class="ekran-alt">
+          <button class="dugme ikincil" type="button" id="siradaki">Sıradaki video <svg aria-hidden="true"><use href="#ok"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="envanter">
-<div class="eyebrow reveal">🎒 Envanter</div>
-<h2 class="reveal">Craft ettiğim aletler burada.</h2>
-<p class="lead reveal">İki loot düştü! Gerisi yolda, yükleniyor... %50.</p>
-<div class="inv reveal">
-<a class="slot dolu" href="yol-hesap/"><div class="ico">⛽</div>Yol Hesabı</a>
-<a class="slot dolu" href="tir-garaji/"><div class="ico">🚛</div>Tır Garajı</a>
-<div class="slot"><div class="ico">🔒</div>Yakında</div>
-<div class="slot"><div class="ico">🔒</div>Yakında</div>
-</div>
+<section class="bolum yesil" id="ipuclari" aria-labelledby="ipucuBaslik">
+  <div class="kap">
+    <div class="bolum-bas">
+      <svg class="hat-rozet" aria-hidden="true"><use href="#rozet"/></svg>
+      <h2 id="ipucuBaslik">İpuçları</h2>
+    </div>
+    <p class="giris-metni">Bilgisayarda zaman kazandıran kısa bilgiler.</p>
+    <div class="ipucu-kutu">
+      <div class="ray"><span></span></div>
+      <div>
+        <div class="ipucu-sayac sayi" id="ipucuSayac">İpucu 1 / 6</div>
+        <p class="ipucu-metin" id="ipucu" aria-live="polite"></p>
+        <button class="dugme yesil-d" type="button" id="ipucuDugme">Sonraki ipucu <svg aria-hidden="true"><use href="#ok"/></svg></button>
+      </div>
+    </div>
+  </div>
 </section>
+</main>
 
-<section id="trik">
-<div class="eyebrow reveal">Günün triki</div>
-<h2 class="reveal">Küçük bilgiler. Büyük kurtarışlar.</h2>
-<div class="tip-box reveal">
-<p id="trick">Butona bas, bilgelik gelsin.</p>
-<button onclick="yeniTrik()">Bir trik daha</button>
-</div>
-</section>
+<footer class="son">
+  <div class="kap">
+    <div class="son-hat" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <p>© 2026 Ufuk · benufuk.com · Yapay zekâ ile birlikte geliştirildi</p>
+  </div>
+</footer>
 
-<footer>Vibe coding ile yapıldı. Hata bulursan özellik say. © Ufuk</footer>
+<nav class="alt-menu" aria-label="Bölümler (alt menü)">
+  <a class="kirmizi" href="#projeler"><i></i>Projeler</a>
+  <a class="kobalt" href="#hakkimda"><i></i>Hakkımda</a>
+  <a class="kehribar" href="#sandik"><i></i>Sandık</a>
+  <a class="yesil" href="#ipuclari"><i></i>İpuçları</a>
+</nav>
 
 <script>
-// === KAHKAHA SANDIĞI VİDEO LİSTESİ ===
-// YouTube Shorts linkinin sonundaki kodu buraya yaz.
-// Örnek: youtube.com/shorts/AbC123xyz -> "AbC123xyz"
+// ===== Kahkaha Sandığı video listesi =====
+// Asıl liste her sabah otomatik güncellenir (/api/sandik: Türkiye'de son 7 günün en çok izlenen komedi Shorts videoları).
+// Aşağıdaki liste sadece yedektir: otomatik liste alınamazsa kullanılır.
+// YouTube Shorts linkinin sonundaki kodu buraya yazın. Örnek: youtube.com/shorts/AbC123xyz -> "AbC123xyz"
 const videolar = [
-"crGcRNVxKV0",
-"BURAYA_KOD_2",
+  "crGcRNVxKV0",
+  "BURAYA_KOD_2",
 ];
+const gecerliKod = k => /^[A-Za-z0-9_-]{11}$/.test(k);
+let gecerliVideolar = videolar.filter(gecerliKod).map(id => ({ id }));
+// Otomatik listeyi bir kez çek; olmazsa yedek liste kalır
+const otomatikListe = fetch("/api/sandik")
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { const v = (d?.videolar || []).filter(x => gecerliKod(x.id)); if (v.length) gecerliVideolar = v; })
+  .catch(() => {});
 
-let sira = -1;
-function sandik(){
-const l = document.getElementById('loot');
-l.classList.toggle('open');
-if (l.classList.contains('open')) { siradaki(); document.getElementById('ipucu').textContent = 'Kapatmak için tekrar tıkla'; }
-else { document.getElementById('ekran').innerHTML = ''; document.getElementById('ipucu').textContent = 'Sandığa tıkla'; }
-}
-function siradaki(e){
-if (e) e.stopPropagation();
-const ekran = document.getElementById('ekran');
-if (videolar.length === 0) { ekran.innerHTML = '<div class="bos">Sandık şu an boş.<br>Ufuk henüz loot koymamış 🐒</div>'; return; }
-let yeni;
-do { yeni = Math.floor(Math.random() * videolar.length); } while (videolar.length > 1 && yeni === sira);
-sira = yeni;
-ekran.innerHTML = `<iframe src="https://www.youtube.com/embed/${videolar[sira]}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+// ===== Açılış: hatlar çizilerek belirir, tren yola çıkar =====
+const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!azHareket) {
+  document.documentElement.classList.add("ciz");
+  // Animasyon herhangi bir sebeple durursa hatlar yine de tam görünsün
+  setTimeout(() => { document.documentElement.classList.remove("ciz"); document.getElementById("tren").style.display = ""; }, 2300);
 }
 
-function menuAcKapa(){
-document.getElementById('burger').classList.toggle('open');
-document.getElementById('drawer').classList.toggle('open');
-}
-
-const c = document.getElementById('space'), ctx = c.getContext('2d');
-let stars = [];
-function boyutla(){
-c.width = innerWidth; c.height = innerHeight;
-stars = Array.from({length:260}, () => ({
-x: Math.random()*c.width, y: Math.random()*c.height,
-z: Math.random()*0.8 + 0.2, t: Math.random()*Math.PI*2
-}));
-}
-boyutla(); addEventListener('resize', boyutla);
-function ciz(){
-ctx.clearRect(0,0,c.width,c.height);
-for (const s of stars){
-s.t += 0.03;
-const y = ((s.y - scrollY*s.z*0.4) % c.height + c.height) % c.height;
-ctx.globalAlpha = 0.5 + Math.sin(s.t)*0.4*s.z;
-ctx.fillStyle = '#fff';
-ctx.beginPath(); ctx.arc(s.x, y, s.z*1.6, 0, Math.PI*2); ctx.fill();
-}
-ctx.globalAlpha = 1;
-requestAnimationFrame(ciz);
-}
-ciz();
-
-const meteor = document.getElementById('meteor');
-const hero = document.getElementById('heroInner');
-function kaydir(){
-const max = document.body.scrollHeight - innerHeight;
-const p = max > 0 ? scrollY / max : 0;
-const x = innerWidth * (1.05 - 1.3*p);
-const y = innerHeight * (-0.15 + 1.3*p);
-meteor.style.transform = `translate(${x}px, ${y}px)`;
-const h = Math.min(scrollY / innerHeight, 1);
-hero.style.transform = `scale(${1 - h*0.3})`;
-hero.style.opacity = 1 - h;
-}
-addEventListener('scroll', kaydir); kaydir();
-
-const obs = new IntersectionObserver(entries => {
-entries.forEach(e => {
-if (e.isIntersecting) {
-e.target.classList.add('show');
-const f = e.target.querySelector('.fill');
-if (f) f.style.width = f.dataset.w + '%';
-}
+// ===== Hat izleme: bir hatta gelince o hat parlar =====
+const kok = document.documentElement;
+document.querySelectorAll("[data-hat]").forEach(el => {
+  const ac = () => { kok.dataset.iz = el.dataset.hat; };
+  const kapa = () => { delete kok.dataset.iz; };
+  el.addEventListener("pointerenter", ac); el.addEventListener("pointerleave", kapa);
+  el.addEventListener("focusin", ac); el.addEventListener("focusout", kapa);
 });
-}, { threshold: 0.2 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-const trikler = [
-"Windows + V: kopyaladığın her şeyin geçmişini gösterir.",
-"Windows + Shift + S: ekranın istediğin kısmının görüntüsünü alır.",
-"Ctrl + Shift + T: yanlışlıkla kapattığın sekmeyi geri getirir.",
-"Bilgisayar yavaşsa önce yeniden başlat. Teknisyenlerin çoğu bunu söyler, gerisi söylemeden yapar.",
-"Oyunda lag varsa suçlu çoğu zaman internet değil, arkada açık 47 Chrome sekmesidir.",
-"Windows + L: kalkmadan önce bilgisayarı kilitle, arkadaşların profiline şaka yapmasın."
-];
-function yeniTrik(){
-const t = document.getElementById('trick');
-t.style.opacity = 0;
-setTimeout(() => {
-t.textContent = trikler[Math.floor(Math.random() * trikler.length)];
-t.style.opacity = 1;
-}, 300);
+// ===== Kahkaha Sandığı =====
+const sandikDugme = document.getElementById("sandikDugme");
+const ekran = document.getElementById("ekran");
+const videoAlan = document.getElementById("video");
+const siradakiDugme = document.getElementById("siradaki");
+let sira = -1;
+const sayiBicim = new Intl.NumberFormat("tr-TR", { notation: "compact", maximumFractionDigits: 1 });
+async function videoGoster(){
+  await otomatikListe;
+  siradakiDugme.hidden = gecerliVideolar.length < 2;
+  if (!gecerliVideolar.length) { videoAlan.innerHTML = '<p class="bos">Sandıkta henüz video yok.</p>'; return; }
+  let yeni;
+  do { yeni = Math.floor(Math.random() * gecerliVideolar.length); } while (gecerliVideolar.length > 1 && yeni === sira);
+  sira = yeni;
+  const v = gecerliVideolar[sira];
+  videoAlan.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1" title="Kahkaha Sandığı videosu" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  if (v.kanal) {
+    const bilgi = document.createElement("p");
+    bilgi.className = "video-bilgi";
+    bilgi.textContent = `${v.kanal}${v.izlenme ? " · " + sayiBicim.format(v.izlenme) + " izlenme" : ""}`;
+    videoAlan.appendChild(bilgi);
+  }
 }
+sandikDugme.addEventListener("click", () => {
+  const acik = sandikDugme.getAttribute("aria-expanded") === "true";
+  sandikDugme.setAttribute("aria-expanded", String(!acik));
+  document.getElementById("sandikYazi").textContent = acik ? "Sandığı aç" : "Sandığı kapat";
+  ekran.hidden = acik;
+  if (acik) videoAlan.innerHTML = ""; else videoGoster();
+});
+siradakiDugme.addEventListener("click", videoGoster);
+
+// ===== İpuçları =====
+const ipuclari = [
+  "<kbd>Windows</kbd> + <kbd>V</kbd> ile kopyaladığınız son öğelerin geçmişini görebilirsiniz.",
+  "<kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> ile ekranın istediğiniz bölümünün görüntüsünü alırsınız.",
+  "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> yanlışlıkla kapattığınız tarayıcı sekmesini geri açar.",
+  "Bilgisayar yavaşladığında ilk adım yeniden başlatmaktır; bekleyen güncellemeler tamamlanır, bellek boşalır.",
+  "Oyunda gecikme varsa arka planda açık tarayıcı sekmelerini ve süren indirmeleri kapatın.",
+  "<kbd>Windows</kbd> + <kbd>L</kbd> bilgisayardan kalkarken ekranı tek hamlede kilitler."
+];
+let ipucuNo = 0;
+const ipucuEl = document.getElementById("ipucu"), sayacEl = document.getElementById("ipucuSayac");
+document.getElementById("ipucuSayisi").textContent = ipuclari.length + " ipucu";
+function ipucuYaz(){ ipucuEl.innerHTML = ipuclari[ipucuNo]; sayacEl.textContent = `İpucu ${ipucuNo + 1} / ${ipuclari.length}`; }
+ipucuYaz();
+document.getElementById("ipucuDugme").addEventListener("click", () => {
+  ipucuNo = (ipucuNo + 1) % ipuclari.length;
+  if (azHareket) { ipucuYaz(); return; }
+  ipucuEl.classList.add("degis");
+  setTimeout(() => { ipucuYaz(); ipucuEl.classList.remove("degis"); }, 220);
+});
 </script>
 </body>
 </html>
-```
