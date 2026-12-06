@@ -27,7 +27,19 @@
   force = true
 
 [[redirects]]
-  from = "/*.md"
+  from = "/PRODUCT.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/DESIGN.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
   to = "/404"
   status = 404
   force = true
