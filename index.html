@@ -6,6 +6,10 @@
 <title>Ufuk</title>
 <meta name="description" content="Ufuk'un kişisel sayfası ve geliştirdiği web araçları: Yol Hesabı, Tır Garajı ve Kahkaha Sandığı.">
 <meta name="theme-color" content="#0b1230">
+<script>
+// E-postadaki davet ve şifre bağlantıları ana sayfaya gelir: profil sayfasına aktar
+if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/profil/" + location.hash);
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1230'/%3E%3Cpath d='M4 26 L16 16 L28 6' stroke='%23e21d2d' stroke-width='3.5'/%3E%3Cpath d='M4 16 H28' stroke='%23ffc20e' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230b1230' stroke='%23f4f1ea' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -51,6 +55,9 @@ svg{display:block}
 .menu a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;font:700 1rem/1 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-2);transition:color .2s,background .2s}
 .menu a:hover{color:var(--porselen);background:rgba(244,241,234,.06)}
 .menu .nokta{width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor;flex:none}
+.profil-link{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font:700 1rem/1 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-2);transition:color .2s}
+.profil-link:hover{color:var(--porselen)}
+.profil-link svg{width:20px;height:20px}
 
 /* ---------- Hat renkleri ---------- */
 .kirmizi{--hat:var(--kirmizi)} .kobalt{--hat:var(--kobalt)} .kehribar{--hat:var(--kehribar)} .yesil{--hat:var(--yesil)}
@@ -243,6 +250,7 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
         <li><a class="yesil" href="#ipuclari" data-hat="yesil"><span class="nokta"></span>İpuçları</a></li>
       </ul>
     </nav>
+    <a class="profil-link" href="/profil/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></g></svg>Profil</a>
   </div>
 </header>
 

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<title>Profil · Ufuk</title>
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1230'/%3E%3Cpath d='M4 26 L16 16 L28 6' stroke='%23e21d2d' stroke-width='3.5'/%3E%3Cpath d='M4 16 H28' stroke='%23ffc20e' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230b1230' stroke='%23f4f1ea' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Yazı tipleri (yerel) ---------- */
+@font-face { font-family:"Barlow Condensed"; font-weight:700; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-condensed-700-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow Condensed"; font-weight:400; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-condensed-400-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow Condensed"; font-weight:400; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow"; font-weight:400; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-400-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow"; font-weight:400; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Barlow"; font-weight:700; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-700-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Barlow"; font-weight:700; font-style:normal; font-display:swap; src:url("/assets/fonts/barlow-700-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* ---------- Ana sayfayla aynı renkler ---------- */
+:root{
+  --emaye:#0b1230; --emaye-2:#101a40; --emaye-3:#16224f; --hat-zemin:#1c2a5c;
+  --porselen:#f4f1ea; --yazi-2:#b9c1de; --yazi-3:#8a95bd;
+  --kirmizi:#e21d2d; --kobalt:#3a6bff; --kehribar:#ffc20e; --yesil:#22b14c;
+  --cizgi:rgba(244,241,234,.14); --hat:var(--kobalt);
+  --dar:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --govde:"Barlow", "Segoe UI", sans-serif;
+  --hiz: cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--hat-zemin) var(--emaye);-webkit-text-size-adjust:100%}
+body{background:var(--emaye);color:var(--porselen);font:400 1.0625rem/1.6 var(--govde);caret-color:var(--kehribar)}
+::selection{background:var(--kehribar);color:var(--emaye)}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--porselen);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kap{width:min(760px, 100% - 32px);margin-inline:auto}
+
+/* ---------- Üst çubuk ---------- */
+.ust{position:sticky;top:0;z-index:20;background:rgba(11,18,48,.92);border-bottom:1px solid var(--cizgi);backdrop-filter:saturate(140%) blur(10px)}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.5rem/1 var(--dar);letter-spacing:.06em}
+.marka svg{width:30px;height:30px}
+.metin-dugme{background:none;border:0;cursor:pointer;min-height:44px;font:700 1rem/1 var(--dar);letter-spacing:.08em;text-transform:uppercase;color:var(--yazi-2);transition:color .2s}
+.metin-dugme:hover{color:var(--porselen)}
+
+/* ---------- Başlık ---------- */
+main{padding:56px 0 88px}
+.bas{display:flex;align-items:center;gap:18px}
+.bas svg{width:44px;height:44px;flex:none;color:var(--hat)}
+h1{font:700 clamp(2.75rem,6vw,4.5rem)/.95 var(--dar);text-transform:uppercase;letter-spacing:.005em}
+.aciklama{margin-top:18px;max-width:62ch;color:var(--yazi-2);font-size:1.1875rem;overflow-wrap:anywhere}
+
+/* ---------- Formlar ---------- */
+form{margin-top:36px}
+.dar{max-width:420px}
+h2{font:700 1.75rem/1.05 var(--dar);text-transform:uppercase;letter-spacing:.04em}
+.dar p{margin-top:10px;color:var(--yazi-2)}
+.dar label{display:block;margin:20px 0 6px;font-weight:700}
+input[type=email],input[type=password],textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1px solid rgba(244,241,234,.35);background:var(--emaye-2);color:var(--porselen);font:inherit}
+textarea{display:block;min-height:112px;resize:vertical}
+textarea::placeholder{color:var(--yazi-3)}
+input:focus-visible,textarea:focus-visible{outline-offset:1px;border-radius:10px}
+.eylemler{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border-radius:10px;font:700 1.125rem/1 var(--dar);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:2px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.dugme svg{width:20px;height:20px}
+.birincil{background:var(--kirmizi);color:#fff}
+.birincil:hover{background:#c8121f}
+.birincil:disabled{opacity:.6;cursor:wait}
+.ikincil{background:transparent;color:var(--porselen);border-color:rgba(244,241,234,.55)}
+.ikincil:hover,.ikincil[aria-pressed=true]{border-color:var(--kehribar);color:var(--kehribar)}
+.mesaj{margin-top:14px;min-height:1.6em;color:#6fe08f}
+.mesaj.hata{color:#ff9298}
+
+/* ---------- Notlar: her gün bir durak ---------- */
+.gunler{list-style:none;margin-top:32px}
+.gunler>li{position:relative;padding:0 0 36px 52px}
+.gunler>li::before{content:"";position:absolute;left:9px;top:6px;bottom:-6px;width:8px;border-radius:4px;background:var(--hat)}
+.gunler>li:last-child{padding-bottom:0}
+.gunler>li:last-child::before{bottom:0}
+.gunler>li::after{content:"";position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--porselen);border:5px solid var(--emaye);box-shadow:0 0 0 3px var(--hat)}
+.not-listesi{list-style:none;margin-top:8px}
+.not{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:start;padding:8px 0;border-bottom:1px solid var(--cizgi)}
+.not .isaret{display:grid;place-items:center;width:44px;height:44px;margin-left:-11px;cursor:pointer}
+.not input{width:22px;height:22px;accent-color:var(--yesil);cursor:pointer}
+.not .yazi{padding-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.not.bitti .yazi{color:var(--yazi-3);text-decoration:line-through}
+.not time{display:block;font-size:.9375rem;color:var(--yazi-3);font-variant-numeric:tabular-nums}
+.sil{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:8px;color:var(--yazi-3);cursor:pointer}
+.sil svg{width:20px;height:20px}
+.sil:hover{color:#ff9298}
+.bos{margin-top:32px;color:var(--yazi-2)}
+
+@media (max-width:560px){
+  main{padding:36px 0 64px}
+  .eylemler .dugme{width:100%}
+  .gunler>li{padding-left:42px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rozet" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#0b1230" stroke="currentColor" stroke-width="7"/><circle cx="22" cy="22" r="6" fill="#f4f1ea"/></symbol>
+  <symbol id="mikrofon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></g></symbol>
+  <symbol id="cop" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href="/" aria-label="Ufuk, ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 L16 16 L29 5" stroke="#e21d2d" stroke-width="3.5"/><path d="M2 16 H30" stroke="#ffc20e" stroke-width="3.5"/><circle cx="16" cy="16" r="7" fill="#0b1230" stroke="#f4f1ea" stroke-width="3.2"/></svg>
+      UFUK
+    </a>
+    <button class="metin-dugme" type="button" id="cikis" hidden>Çıkış yap</button>
+  </div>
+</header>
+
+<main>
+  <div class="kap">
+    <div class="bas">
+      <svg aria-hidden="true"><use href="#rozet"/></svg>
+      <h1>Profil</h1>
+    </div>
+    <p class="aciklama" id="aciklama" role="status">Yükleniyor…</p>
+    <noscript><p class="aciklama">Bu sayfa için JavaScript gerekir.</p></noscript>
+
+    <form class="dar" id="girisForm" hidden>
+      <h2>Giriş yap</h2>
+      <label for="eposta">E-posta</label>
+      <input id="eposta" type="email" autocomplete="email" required>
+      <label for="sifre">Şifre</label>
+      <input id="sifre" type="password" autocomplete="current-password" required>
+      <div class="eylemler">
+        <button class="dugme birincil" type="submit">Giriş yap</button>
+        <button class="metin-dugme" type="button" id="unuttum">Şifremi unuttum</button>
+      </div>
+      <p class="mesaj" id="girisMesaj" role="status"></p>
+    </form>
+
+    <form class="dar" id="unuttumForm" hidden>
+      <h2>Şifre yenileme</h2>
+      <p>E-posta adresinizi yazın, şifre yenileme bağlantısını gönderelim.</p>
+      <label for="unuttumEposta">E-posta</label>
+      <input id="unuttumEposta" type="email" autocomplete="email" required>
+      <div class="eylemler">
+        <button class="dugme birincil" type="submit">Bağlantı gönder</button>
+        <button class="metin-dugme" type="button" id="giriseDon">Girişe dön</button>
+      </div>
+      <p class="mesaj" id="unuttumMesaj" role="status"></p>
+    </form>
+
+    <form class="dar" id="sifreForm" hidden>
+      <h2>Şifre belirle</h2>
+      <label for="yeniSifre">Yeni şifre (en az 8 karakter)</label>
+      <input id="yeniSifre" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="eylemler"><button class="dugme birincil" type="submit">Şifreyi kaydet</button></div>
+      <p class="mesaj" id="sifreMesaj" role="status"></p>
+    </form>
+
+    <div id="profil" hidden>
+      <form id="notForm">
+        <h2><label for="notMetin">Yeni not</label></h2>
+        <textarea id="notMetin" style="margin-top:14px" maxlength="2000" placeholder="Notunuzu yazın"></textarea>
+        <div class="eylemler">
+          <button class="dugme birincil" type="submit" id="kaydet">Notu kaydet</button>
+          <button class="dugme ikincil" type="button" id="mikrofonDugme" aria-pressed="false"><svg aria-hidden="true"><use href="#mikrofon"/></svg><span>Sesle yaz</span></button>
+        </div>
+        <p class="mesaj" id="notMesaj" role="status"></p>
+      </form>
+      <h2 style="margin-top:28px">Notlarım</h2>
+      <p class="bos" id="bos" hidden>Henüz not yok.</p>
+      <ol class="gunler" id="gunler"></ol>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const EKRANLAR = ["girisForm", "unuttumForm", "sifreForm", "profil"];
+const aciklama = metin => { $("aciklama").textContent = metin; };
+function goster(id){
+  EKRANLAR.forEach(x => { $(x).hidden = x !== id; });
+  $("cikis").hidden = id !== "profil";
+}
+function mesaj(id, metin, hata = false){
+  $(id).textContent = metin;
+  $(id).classList.toggle("hata", hata);
+}
+function hataMetni(e){
+  const m = String(e?.message || e || "");
+  if (/expired|token|not found/i.test(m)) return "Bağlantı geçersiz ya da süresi dolmuş. Yeni bir bağlantı isteyin.";
+  if (/credentials|grant|no user/i.test(m)) return "E-posta ya da şifre hatalı.";
+  if (/fetch|network/i.test(m)) return "Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.";
+  if (/password/i.test(m)) return "Şifre kabul edilmedi. Daha uzun bir şifre deneyin.";
+  return "İşlem tamamlanamadı. Biraz sonra yeniden deneyin.";
+}
+// Form gönderilirken düğmeyi kilitler, hatayı formun altında gösterir
+function formBagla(formId, mesajId, is){
+  $(formId).addEventListener("submit", async e => {
+    e.preventDefault();
+    const dugme = e.submitter || $(formId).querySelector("[type=submit]");
+    dugme.disabled = true; mesaj(mesajId, "");
+    try { await is(); } catch (err) { mesaj(mesajId, err.gosterilir ? err.message : hataMetni(err), true); }
+    finally { dugme.disabled = false; }
+  });
+}
+
+// ===== Giriş (Netlify Identity, sadece davetle) =====
+let kimlik, sifreModu = null, davetKodu = null;
+
+function girisAc(){
+  aciklama("Bu bölüm davetle açılır. Notlarınıza ulaşmak için giriş yapın.");
+  goster("girisForm");
+}
+async function profilAc(kullanici){
+  aciklama(`${kullanici.email} olarak giriş yaptınız. Notlarınızı diğer kullanıcılar göremez.`);
+  goster("profil");
+  try { ciz(await api("GET")); } catch (e) { mesaj("notMesaj", e.gosterilir ? e.message : hataMetni(e), true); }
+}
+async function basla(){
+  try { kimlik = await import("https://cdn.jsdelivr.net/npm/@netlify/identity@2.0.1/+esm"); }
+  catch { aciklama("Giriş sistemi yüklenemedi. Sayfayı yenileyin."); return; }
+  let hata = "";
+  try {
+    const sonuc = await kimlik.handleAuthCallback();
+    if (sonuc?.type === "invite" && sonuc.token) {
+      davetKodu = sonuc.token; sifreModu = "davet";
+      aciklama("Davetinizi kabul etmek için bir şifre belirleyin.");
+      return goster("sifreForm");
+    }
+    if (sonuc?.type === "recovery") {
+      sifreModu = "yenile";
+      aciklama("Hesabınız için yeni bir şifre belirleyin.");
+      return goster("sifreForm");
+    }
+  } catch (e) { hata = hataMetni(e); }
+  const kullanici = await kimlik.getUser().catch(() => null);
+  if (kullanici) await profilAc(kullanici); else girisAc();
+  if (hata) mesaj(kullanici ? "notMesaj" : "girisMesaj", hata, true);
+}
+
+formBagla("girisForm", "girisMesaj", async () => {
+  const kullanici = await kimlik.login($("eposta").value.trim(), $("sifre").value);
+  $("sifre").value = "";
+  await profilAc(kullanici);
+});
+formBagla("unuttumForm", "unuttumMesaj", async () => {
+  await kimlik.requestPasswordRecovery($("unuttumEposta").value.trim());
+  mesaj("unuttumMesaj", "Bu adres kayıtlıysa bağlantı gönderildi. İstenmeyen klasörüne de bakın.");
+});
+formBagla("sifreForm", "sifreMesaj", async () => {
+  const sifre = $("yeniSifre").value;
+  const kullanici = sifreModu === "davet"
+    ? await kimlik.acceptInvite(davetKodu, sifre)
+    : await kimlik.updateUser({ password: sifre });
+  $("yeniSifre").value = "";
+  history.replaceState(null, "", location.pathname);
+  await profilAc(kullanici);
+});
+$("unuttum").addEventListener("click", () => { $("unuttumEposta").value = $("eposta").value; goster("unuttumForm"); });
+$("giriseDon").addEventListener("click", girisAc);
+$("cikis").addEventListener("click", async () => {
+  try { await kimlik.logout(); } catch (e) { mesaj("notMesaj", "Çıkış yapılamadı. Yeniden deneyin.", true); return; }
+  ciz([]); $("notMetin").value = ""; mesaj("notMesaj", "");
+  girisAc();
+});
+
+// ===== Notlar (sunucu: /api/notlar) =====
+async function api(yontem, govde){
+  const r = await fetch("/api/notlar", {
+    method: yontem, credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: govde ? JSON.stringify(govde) : undefined,
+  });
+  const veri = await r.json().catch(() => null);
+  if (r.status === 401) { girisAc(); mesaj("girisMesaj", "Oturumunuz kapanmış. Yeniden giriş yapın.", true); }
+  if (!r.ok || !Array.isArray(veri)) throw Object.assign(new Error(veri?.hata || "Notlara ulaşılamadı. Biraz sonra yeniden deneyin."), { gosterilir: true });
+  return veri;
+}
+function gunAdi(t){
+  const dun = new Date(); dun.setDate(dun.getDate() - 1);
+  if (t.toDateString() === new Date().toDateString()) return "Bugün";
+  if (t.toDateString() === dun.toDateString()) return "Dün";
+  const buYil = t.getFullYear() === new Date().getFullYear();
+  return t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", ...(buYil ? { weekday: "long" } : { year: "numeric" }) });
+}
+const el = (ad, ozellik = {}, ...cocuk) => { const e = Object.assign(document.createElement(ad), ozellik); e.append(...cocuk); return e; };
+function ciz(notlar){
+  $("bos").hidden = notlar.length > 0;
+  const gunler = $("gunler"); gunler.replaceChildren();
+  let sonGun = null, liste;
+  for (const n of notlar) {
+    const t = new Date(n.zaman), gun = t.toDateString();
+    if (gun !== sonGun) {
+      liste = el("ol", { className: "not-listesi" });
+      gunler.append(el("li", {}, el("h2", { textContent: gunAdi(t) }), liste));
+      sonGun = gun;
+    }
+    const kutu = el("input", { type: "checkbox", checked: n.bitti });
+    kutu.setAttribute("aria-label", "Tamamlandı: " + n.metin.slice(0, 60));
+    kutu.addEventListener("change", () => degistir("PATCH", { id: n.id, bitti: kutu.checked }));
+    const sil = el("button", { type: "button", className: "sil", title: "Notu sil", innerHTML: '<svg aria-hidden="true"><use href="#cop"/></svg>' });
+    sil.setAttribute("aria-label", "Notu sil: " + n.metin.slice(0, 60));
+    sil.addEventListener("click", () => { if (confirm("Bu not kalıcı olarak silinsin mi?")) degistir("DELETE", { id: n.id }); });
+    const saat = el("time", { dateTime: n.zaman, textContent: t.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) });
+    liste.append(el("li", { className: "not" + (n.bitti ? " bitti" : "") },
+      el("label", { className: "isaret" }, kutu),
+      el("div", {}, el("div", { className: "yazi", textContent: n.metin }), saat), sil));
+  }
+}
+async function degistir(yontem, govde){
+  try { ciz(await api(yontem, govde)); mesaj("notMesaj", ""); }
+  catch (e) {
+    mesaj("notMesaj", e.gosterilir ? e.message : hataMetni(e), true);
+    api("GET").then(ciz).catch(() => {});
+  }
+}
+let tanima = null;
+formBagla("notForm", "notMesaj", async () => {
+  tanima?.abort();
+  const metin = $("notMetin").value.trim();
+  if (!metin) { mesaj("notMesaj", "Önce bir not yazın.", true); $("notMetin").focus(); return; }
+  ciz(await api("POST", { metin }));
+  $("notMetin").value = "";
+  mesaj("notMesaj", "Not kaydedildi.");
+});
+
+// ===== Sesle yazma (tarayıcının konuşma tanıma özelliği) =====
+const Tanima = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mikrofon = $("mikrofonDugme");
+mikrofon.hidden = !Tanima;
+function dinleme(acik){
+  mikrofon.setAttribute("aria-pressed", String(acik));
+  mikrofon.querySelector("span").textContent = acik ? "Dinlemeyi bitir" : "Sesle yaz";
+}
+mikrofon.addEventListener("click", () => {
+  if (tanima) { tanima.stop(); return; }
+  tanima = new Tanima();
+  tanima.lang = "tr-TR"; tanima.interimResults = true;
+  const onceki = $("notMetin").value.trim();
+  tanima.onresult = e => {
+    const soz = Array.from(e.results, r => r[0].transcript).join("");
+    $("notMetin").value = ((onceki ? onceki + " " : "") + soz).slice(0, 2000);
+  };
+  tanima.onerror = e => {
+    if (e.error === "aborted") return;
+    mesaj("notMesaj", e.error === "not-allowed" ? "Mikrofon izni verilmedi." : "Ses anlaşılamadı. Yeniden deneyin.", true);
+  };
+  tanima.onend = () => {
+    tanima = null; dinleme(false);
+    if ($("notMesaj").textContent === "Dinleniyor…") mesaj("notMesaj", "");
+  };
+  dinleme(true); mesaj("notMesaj", "Dinleniyor…");
+  tanima.start();
+});
+
+basla();
+</script>
+</body>
+</html>
