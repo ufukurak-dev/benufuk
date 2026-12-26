@@ -4,47 +4,61 @@ import { getStore } from '@netlify/blobs'
 import type { Config } from '@netlify/functions'
 
 type Not = { id: string; metin: string; zaman: string; bitti: boolean }
+type Govde = { id?: string; metin?: string; bitti?: boolean }
 
 const cevap = (veri: unknown, status = 200) => Response.json(veri, { status })
+
+// Origin başlığı bu siteye mi ait? ("null" gibi bozuk değerler de reddedilir)
+function ayniSite(req: Request): boolean {
+  try { return new URL(req.headers.get('origin') ?? '').host === new URL(req.url).host } catch { return false }
+}
 
 export default async (req: Request) => {
   const user = await getUser()
   if (!user) return cevap({ hata: 'Önce giriş yapın.' }, 401)
 
-  // Değişiklik yapan isteklerde başka sitelerden gelen istekleri reddet (CSRF koruması)
-  if (req.method !== 'GET') {
-    const origin = req.headers.get('origin')
-    if (!origin || new URL(origin).host !== new URL(req.url).host) return cevap({ hata: 'Geçersiz istek.' }, 403)
+  const depo = getStore({ name: 'notlar', consistency: 'strong' })
+  const oku = async () => {
+    const kayit = await depo.getWithMetadata(user.id, { type: 'json' })
+    return { notlar: (kayit?.data as Not[] | undefined) ?? [], etag: kayit?.etag }
   }
 
-  const depo = getStore({ name: 'notlar', consistency: 'strong' })
-  const notlar: Not[] = ((await depo.get(user.id, { type: 'json' })) as Not[] | null) ?? []
+  if (req.method === 'GET') return cevap((await oku()).notlar)
+  if (!['POST', 'PATCH', 'DELETE'].includes(req.method)) return cevap({ hata: 'Desteklenmeyen işlem.' }, 405)
 
-  if (req.method === 'GET') return cevap(notlar)
+  // Değişiklik yapan isteklerde başka sitelerden gelen istekleri reddet (CSRF koruması)
+  if (!ayniSite(req)) return cevap({ hata: 'Geçersiz istek.' }, 403)
 
-  let govde: { id?: string; metin?: string; bitti?: boolean }
-  try { govde = await req.json() } catch { return cevap({ hata: 'Bozuk istek.' }, 400) }
+  let govde: Govde | null
+  try { govde = await req.json() } catch { govde = null }
+  if (!govde || typeof govde !== 'object') return cevap({ hata: 'Bozuk istek.' }, 400)
 
+  const metin = String(govde.metin ?? '').trim()
   if (req.method === 'POST') {
-    const metin = String(govde.metin ?? '').trim()
     if (!metin) return cevap({ hata: 'Not boş olamaz.' }, 400)
     if (metin.length > 2000) return cevap({ hata: 'Not çok uzun (en fazla 2000 karakter).' }, 400)
-    if (notlar.length >= 2000) return cevap({ hata: 'Not sınırı doldu, eski notları silin.' }, 400)
-    notlar.unshift({ id: crypto.randomUUID(), metin, zaman: new Date().toISOString(), bitti: false })
-  } else if (req.method === 'PATCH') {
-    const n = notlar.find(x => x.id === govde.id)
-    if (!n) return cevap({ hata: 'Not bulunamadı.' }, 404)
-    n.bitti = Boolean(govde.bitti)
-  } else if (req.method === 'DELETE') {
-    const i = notlar.findIndex(x => x.id === govde.id)
-    if (i < 0) return cevap({ hata: 'Not bulunamadı.' }, 404)
-    notlar.splice(i, 1)
-  } else {
-    return cevap({ hata: 'Desteklenmeyen işlem.' }, 405)
   }
+  const yeni: Not = { id: crypto.randomUUID(), metin, zaman: new Date().toISOString(), bitti: false }
 
-  await depo.setJSON(user.id, notlar)
-  return cevap(notlar)
+  // Aynı anda başka bir cihaz da yazdıysa kayıt reddedilir: güncel listeyi okuyup yeniden dene, böylece not kaybolmaz
+  for (let deneme = 0; deneme < 8; deneme++) {
+    if (deneme) await new Promise(r => setTimeout(r, Math.random() * 60 * deneme))
+    const { notlar, etag } = await oku()
+
+    if (req.method === 'POST') {
+      if (notlar.length >= 2000) return cevap({ hata: 'Not sınırı doldu, eski notları silin.' }, 400)
+      notlar.unshift(yeni)
+    } else {
+      const i = notlar.findIndex(x => x.id === govde.id)
+      if (i < 0) return cevap({ hata: 'Not bulunamadı.' }, 404)
+      if (req.method === 'PATCH') notlar[i].bitti = Boolean(govde.bitti)
+      else notlar.splice(i, 1)
+    }
+
+    const { modified } = await depo.setJSON(user.id, notlar, etag ? { onlyIfMatch: etag } : { onlyIfNew: true })
+    if (modified) return cevap(notlar)
+  }
+  return cevap({ hata: 'Not şu an kaydedilemedi. Yeniden deneyin.' }, 409)
 }
 
 export const config: Config = { path: '/api/notlar' }

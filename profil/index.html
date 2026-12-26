@@ -224,7 +224,7 @@ async function profilAc(kullanici){
   try { ciz(await api("GET")); } catch (e) { mesaj("notMesaj", e.gosterilir ? e.message : hataMetni(e), true); }
 }
 async function basla(){
-  try { kimlik = await import("https://cdn.jsdelivr.net/npm/@netlify/identity@2.0.1/+esm"); }
+  try { kimlik = await import("/profil/kimlik.js"); }
   catch { aciklama("Giriş sistemi yüklenemedi. Sayfayı yenileyin."); return; }
   let hata = "";
   try {
@@ -345,7 +345,7 @@ mikrofon.addEventListener("click", () => {
   tanima.lang = "tr-TR"; tanima.interimResults = true;
   const onceki = $("notMetin").value.trim();
   tanima.onresult = e => {
-    const soz = Array.from(e.results, r => r[0].transcript).join("");
+    const soz = Array.from(e.results, r => r[0].transcript.trim()).filter(Boolean).join(" ");
     $("notMetin").value = ((onceki ? onceki + " " : "") + soz).slice(0, 2000);
   };
   tanima.onerror = e => {
