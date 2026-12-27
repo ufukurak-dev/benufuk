@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ufuk</title>
-<meta name="description" content="Ufuk'un kişisel sayfası ve geliştirdiği web araçları: Yol Hesabı, Tır Garajı ve Kahkaha Sandığı.">
+<meta name="description" content="Ufuk'un kişisel sayfası ve geliştirdiği web araçları: Yol Hesabı, Tır Garajı, Tuğ ve Toprak oyunu ve Kahkaha Sandığı.">
 <meta name="theme-color" content="#0b1230">
 <script>
 // E-postadaki davet ve şifre bağlantıları ana sayfaya gelir: profil sayfasına aktar
@@ -267,7 +267,7 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
       <div class="durum">
         <div class="durum-baslik">Hat durumu</div>
         <ul>
-          <li><a class="kirmizi" href="#projeler" data-hat="kirmizi"><span class="serit"></span><span class="ad">Projeler</span><span class="bilgi sayi">2 durak açık</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
+          <li><a class="kirmizi" href="#projeler" data-hat="kirmizi"><span class="serit"></span><span class="ad">Projeler</span><span class="bilgi sayi">3 durak açık</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
           <li><a class="kobalt" href="#hakkimda" data-hat="kobalt"><span class="serit"></span><span class="ad">Hakkımda</span><span class="bilgi sayi">4 durak</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
           <li><a class="kehribar" href="#sandik" data-hat="kehribar"><span class="serit"></span><span class="ad">Kahkaha Sandığı</span><span class="bilgi">Sefer var</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
           <li><a class="yesil" href="#ipuclari" data-hat="yesil"><span class="serit"></span><span class="ad">İpuçları</span><span class="bilgi sayi" id="ipucuSayisi">6 ipucu</span><svg aria-hidden="true"><use href="#ok"/></svg></a></li>
@@ -286,8 +286,8 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
 
         <!-- Kırmızı hat: Projeler -->
         <g class="hat kirmizi" data-hat="kirmizi">
-          <path pathLength="1" d="M340 310 L250 220 L250 140"/>
-          <path class="plan" d="M250 140 L180 70"/>
+          <path pathLength="1" d="M340 310 L250 220 L250 90"/>
+          <path class="plan" d="M250 90 L200 40"/>
         </g>
         <!-- Kobalt hat: Hakkımda -->
         <g class="hat kobalt" data-hat="kobalt">
@@ -304,14 +304,15 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
 
         <!-- Kırmızı hatta giden tren -->
         <circle class="tren" r="8" aria-hidden="true" style="display:none" id="tren">
-          <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear" path="M340 310 L250 220 L250 140"/>
+          <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear" path="M340 310 L250 220 L250 90"/>
         </circle>
 
         <!-- Duraklar -->
         <g class="hat kirmizi" data-hat="kirmizi">
           <a class="durak" href="yol-hesap/" data-hat="kirmizi"><circle cx="250" cy="220" r="9"/><text x="222" y="226" text-anchor="end">Yol Hesabı</text></a>
-          <a class="durak" href="tir-garaji/" data-hat="kirmizi"><circle cx="250" cy="140" r="9"/><text x="222" y="146" text-anchor="end">Tır Garajı</text></a>
-          <g class="durak bos"><circle cx="180" cy="70" r="9"/><text x="202" y="64">OEM Bulucu</text><text class="kucuk" x="202" y="86">Yapım aşamasında</text></g>
+          <a class="durak" href="tir-garaji/" data-hat="kirmizi"><circle cx="250" cy="155" r="9"/><text x="222" y="161" text-anchor="end">Tır Garajı</text></a>
+          <a class="durak" href="oyun/" data-hat="kirmizi"><circle cx="250" cy="90" r="9"/><text x="222" y="96" text-anchor="end">Tuğ ve Toprak</text></a>
+          <g class="durak bos"><circle cx="200" cy="40" r="9"/><text x="222" y="34">OEM Bulucu</text><text class="kucuk" x="222" y="56">Yapım aşamasında</text></g>
         </g>
         <g class="hat kobalt" data-hat="kobalt">
           <a class="durak" href="#hakkimda" data-hat="kobalt"><circle cx="430" cy="220" r="9"/><text x="420" y="196" text-anchor="middle">Oyun</text></a>
@@ -339,7 +340,7 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
       <svg class="hat-rozet" aria-hidden="true"><use href="#rozet"/></svg>
       <h2 id="projelerBaslik">Projeler</h2>
     </div>
-    <p class="giris-metni">Kendi işlerimde kullanmak için geliştirdiğim araçlar. Hepsi tarayıcıda çalışır; kurulum ya da üyelik gerekmez.</p>
+    <p class="giris-metni">Kendi işlerimde kullanmak için geliştirdiğim araçlar ve bir strateji oyunu. Hepsi tarayıcıda çalışır; kurulum ya da üyelik gerekmez.</p>
 
     <ol class="duraklar">
       <li data-hat="kirmizi">
@@ -358,6 +359,15 @@ html[data-iz="kehribar"] .harita .hat.kehribar, html[data-iz="yesil"] .harita .h
           <p class="durak-metin">F-MAX tarzı bir çekicinin üç boyutlu modeli. 95 parçanın her birine dokunduğunuzda konumu, işlevi ve bakım bilgisi açılır; araç tek tuşla parçalarına ayrılır.</p>
           <div class="durak-ozellik"><span class="sayi">95 parça</span><span>3D model</span><span>Bakım bilgisi</span></div>
           <a class="git" href="tir-garaji/">Garajı aç <svg aria-hidden="true"><use href="#ok"/></svg></a>
+        </div>
+      </li>
+      <li data-hat="kirmizi">
+        <div class="ray"><span></span></div>
+        <div>
+          <div class="durak-ad"><h3>Tuğ ve Toprak</h3><span class="etiket acik">Açık</span></div>
+          <p class="durak-metin">Gerçek zamanlı strateji oyunu. Köyünüzü kurar, kaynak toplar ve çağ atlayarak ordunuzu büyütürsünüz. Yapay zekâya karşı ya da davet bağlantısıyla arkadaşlarınızla oynanır. Bilgisayarda, fare ve klavye ile oynayın.</p>
+          <div class="durak-ozellik"><span class="sayi">2-4 oyuncu</span><span>Çevrim içi</span><span>3D</span></div>
+          <a class="git" href="oyun/">Oyunu aç <svg aria-hidden="true"><use href="#ok"/></svg></a>
         </div>
       </li>
       <li class="yapimda" data-hat="kirmizi">
